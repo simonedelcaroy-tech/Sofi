@@ -104,6 +104,14 @@ html[data-skin=noche]{color-scheme:dark;--bg:#2a1446;--bg2:#5e2b7e;--card:#331d5
 .nfx .ncf{position:absolute;top:-12px;width:8px;height:13px;border-radius:2px;animation:nfall 2.4s linear forwards}
 @keyframes nfall{to{transform:translateY(420px) rotate(540deg)}}
 
+.nst.ntouch,.nst.ntouch *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ntip{display:flex;align-items:center;gap:8px;max-width:340px;margin:6px auto 0;background:#fff6d6;color:#4a2a20;border-radius:16px;padding:6px 8px;box-shadow:0 3px 0 #e8d56a;font:700 16px/1.25 Andika,sans-serif}
+.ntip .nti{font-size:30px;flex:none;animation:nwig 1s ease-in-out infinite}
+@keyframes nwig{50%{transform:rotate(-14deg) translateX(-3px)}}
+.ntip .ntt2{flex:1;min-width:0}
+.ntip .btn{min-height:42px;padding:4px 10px;font-size:14px;flex:none}
+.nfx .ncur{position:absolute;transform:translate(-25%,-85%);font-size:36px;z-index:5;pointer-events:none;opacity:0;transition:opacity .2s;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.nfx .nprog.ntp2 i{transition:width .15s linear;background:linear-gradient(90deg,#ff7ac8,#7b2cbf)}
 /*</COMUN salon-css>*/
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -1846,8 +1854,8 @@ function nNailSvg(i,n,id,g,st,defs,o){const {w,hw,B,T,top}=g,d=nPath(st.shape,hw
  if(n.f!=='mate'||n.top)s+=`<path d="M${(-hw*.5).toFixed(1)} ${(B-5).toFixed(1)} Q${(-hw*.7).toFixed(1)} ${m.toFixed(1)} ${(-hw*.35).toFixed(1)} ${(T+3).toFixed(1)}" stroke="#fff" stroke-width="${n.top?3:2}" opacity="${n.top?.8:n.c?.35:.5}" fill="none" stroke-linecap="round"/>`;
  if(n.top)s+=`<circle cx="${(hw*.35).toFixed(1)}" cy="${(T+5).toFixed(1)}" r="1.4" fill="#fff" opacity=".9"/>`;
  s+='</g>';
- if(!st.cuti)s+=`<path d="M${-hw} ${B} Q0 ${B-hw*.5} ${hw} ${B}" stroke="#f0bfa9" stroke-width="4" fill="none" stroke-dasharray="3 2" stroke-linecap="round"/>`;
- if(!st.filed){let z=`M${-hw+1} ${top+2.5}`;for(let x=-hw+4,k=0;x<=hw-1;x+=3,k++)z+=` L${x.toFixed(1)} ${(top+(k%2?2.5:.5)).toFixed(1)}`;s+=`<path d="${z}" stroke="#d99aa5" stroke-width="1.6" fill="none"/>`}
+ if(!st.cuti&&!(o.cu&&o.cu[i]))s+=`<path d="M${-hw} ${B} Q0 ${B-hw*.5} ${hw} ${B}" stroke="#f0bfa9" stroke-width="4" fill="none" stroke-dasharray="3 2" stroke-linecap="round"/>`;
+ if(!st.filed&&!(o.fl&&o.fl[i])){let z=`M${-hw+1} ${top+2.5}`;for(let x=-hw+4,k=0;x<=hw-1;x+=3,k++)z+=` L${x.toFixed(1)} ${(top+(k%2?2.5:.5)).toFixed(1)}`;s+=`<path d="${z}" stroke="#d99aa5" stroke-width="1.6" fill="none"/>`}
  (n.st||[]).forEach(x=>s+=nStk(x));
  s+=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`;
  if(o.sel&&o.sel.includes(i))s+=`<path d="${d}" fill="none" stroke="#b05cff" stroke-width="2.6" stroke-dasharray="4 3"/>`;
@@ -1879,7 +1887,7 @@ function nHand(st,pre,o={}){const defs=[];let fingers='',thumb='';
   const hit=`M${F(-hb)} ${F(L)} L${F(-hb)} ${F(hb)} A${F(hb)} ${F(hb)} 0 0 1 ${F(hb)} ${F(hb)} L${F(hb)} ${F(L)}Z`;
   const s=`<g transform="translate(${cx} ${ty}) rotate(${r})"><g data-fing="${i}"><path d="${hit}" fill="transparent"/><path d="${cap}" fill="url(#${pre}c${i})"/>${nRing((st.ring||[])[i],hb*2*.96,L)}</g><g data-nail="${i}" style="cursor:pointer">${nNailSvg(i,n,pre+i,g,st,defs,o)}</g></g>`;
   if(i===0)thumb=s;else fingers=s+fingers});
- const dirt=st.washed?'':`<g opacity=".3" fill="#8b5e3c"><ellipse cx="160" cy="262" rx="10" ry="6"/><ellipse cx="196" cy="292" rx="7" ry="5"/><ellipse cx="128" cy="300" rx="6" ry="4"/><ellipse cx="206" cy="236" rx="5" ry="3.5"/><ellipse cx="150" cy="150" rx="3.5" ry="6"/></g>`;
+ const dirt=st.washed?'':`<g id="${pre}dirt" opacity=".3" fill="#8b5e3c"><ellipse cx="160" cy="262" rx="10" ry="6"/><ellipse cx="196" cy="292" rx="7" ry="5"/><ellipse cx="128" cy="300" rx="6" ry="4"/><ellipse cx="206" cy="236" rx="5" ry="3.5"/><ellipse cx="150" cy="150" rx="3.5" ry="6"/></g>`;
  const sc=o.scene?nScene(st.bg,pre):{defs:'',svg:''};
  return `<svg viewBox="0 0 300 360" class="nhand${o.scene?' nsc':''}" role="img" aria-label="Mano para pintar uñas"><defs>${sc.defs}${defs.join('')}</defs>${sc.svg}<ellipse cx="164" cy="356" rx="84" ry="10" fill="#000" opacity=".12"/><image href="${NIMG}" x="-4" y="11.5" width="312.4" height="348.5" preserveAspectRatio="none"/>${dirt}${fingers}${thumb}<g transform="translate(162 330) scale(1.62) translate(-156 -344)">${nBrac(st.brac)}</g></svg>`}
 function nPos(i){const [cx,ty]=NF[i];return[cx/300*100,ty/360*100]}
@@ -1889,7 +1897,7 @@ function nSeq(icon,idxs,fn,done,ms){ms=ms||260;const fx=$('nfx');if(!fx||!idxs.l
  const [x0,y0]=nPos(idxs[0]);el.style.left=x0+'%';el.style.top=(y0+14)+'%';
  const step=()=>{if(!$('nfx')){NS.busy=false;return}if(k>=idxs.length){el.remove();NS.busy=false;save();nDraw();nStepsBar();done&&done();return}const i=idxs[k++],[x,y]=nPos(i);el.style.left=x+'%';el.style.top=(y+3)+'%';setTimeout(()=>{if(!$('nfx')){NS.busy=false;return}fn(i);nDraw();step()},ms)};
  setTimeout(step,80)}
-function nDraw(){const el=$('nhand');if(el)el.innerHTML=nHand(nState(),'nm',{sel:NS.all?[]:[NS.sel],scene:1})}
+function nDraw(){const el=$('nhand'),t=NS.tool;if(el)el.innerHTML=nHand(nState(),'nm',{sel:NS.all||t?[]:[NS.sel],scene:1,fl:t&&t.a==='shape'?t.done:null,cu:t&&t.a==='cuti'?t.done:null});if(t)nToolPaint()}
 function nDone(k){const p=P.nails,N=p.nails;return{lavar:p.washed,limar:p.filed,cuti:p.cuti,base:N.some(n=>n.base),estilos:N.some(n=>n.c),esmalte:N.some(n=>n.c),efectos:N.some(n=>n.c&&n.f!=='crema'),decorar:N.some(n=>n.d&&n.d!=='no'),pegar:N.some(n=>n.st.some(x=>!/^[gp]:/.test(x.k))),joyas:N.some(n=>n.st.some(x=>/^[gp]:/.test(x.k))),brillo:N.some(n=>n.top),secar:N.some(n=>n.c)&&N.every(n=>!n.c||n.dry),acc:p.ring.some(r=>r!=='no')||p.brac!=='no',fondos:p.bg&&p.bg!=='salon'}[k]}
 function nStepsBar(){const el=$('nsteps');if(!el)return;let j=0;el.innerHTML=NGRP.map(([g,t])=>`<p class="ngh">${t}</p><div class="npills">${NSTEPS.filter(x=>x[3]===g).map(([k,e,n])=>`<button class="npill p${(j++)%4}${NS.step===k?' on':''}${nDone(k)?' dn':''}" data-na="step" data-nv="${k}"><span class="pe">${e}</span><span>${n}</span></button>`).join('')}</div>`).join('')}
 function nChip(id,lk,on,inner,act,val){const L=nLocked(id,lk);return `<button class="nch${on?' on':''}" data-na="${L?'unlock':act}" data-nv="${L?id:val}">${inner}${L?'<span class="lk">🔒</span>':''}</button>`}
@@ -1961,8 +1969,12 @@ function nInView(el){const r=el.getBoundingClientRect(),h=innerHeight||document.
 function nAct(a,v,b){if(NS.busy&&a!=='pedoir'&&a!=='qoir')return;const st=document.querySelector('#nsalon .nst');
  if(!NSHOW.has(a)||!st||nInView(st))return nAct0(a,v,b);
  const y0=scrollY;NS.busy=true;try{st.scrollIntoView({behavior:'smooth',block:'center'})}catch(x){st.scrollIntoView()}
- setTimeout(()=>{NS.busy=false;nAct0(a,v,b);let t=0;const back=()=>{if(!$('nsalon'))return;if(NS.busy&&t++<40)return setTimeout(back,250);setTimeout(()=>{if($('nsalon')&&!NS.busy)try{scrollTo({top:y0,behavior:'smooth'})}catch(x){scrollTo(0,y0)}},1100)};setTimeout(back,300)},550)}
+ setTimeout(()=>{NS.busy=false;nAct0(a,v,b);let t=0;const back=()=>{if(!$('nsalon'))return;if((NS.busy||NS.tool)&&t++<480)return setTimeout(back,250);setTimeout(()=>{if($('nsalon')&&!NS.busy&&!NS.tool)try{scrollTo({top:y0,behavior:'smooth'})}catch(x){scrollTo(0,y0)}},1100)};setTimeout(back,300)},550)}
 function nAct0(a,v,b){const p=P.nails;if(NS.busy&&a!=='pedoir'&&a!=='qoir')return;
+ if(a==='tauto'){const t=NS.tool;if(!t)return;nToolEnd(0);NS.auto=1;return nAct0(t.a,t.v)}
+ if(a==='tx'){nToolEnd(0);tino('Listo, lo dejamos así.','');return}
+ if(!NS.auto&&NTA.has(a)&&!(a==='deco'&&v==='no')){if(a!=='reset'&&NS.rst)NS.rst=0;return nArm(a,v)}
+ NS.auto=0;if(NS.tool&&a!=='pedoir'&&a!=='qoir')nToolEnd(0);
  if(a!=='reset'&&NS.rst){NS.rst=0;const rb=document.querySelector('[data-na="reset"]');if(rb)rb.innerHTML='<span class="bi">↻</span> Reiniciar'}
  switch(a){
  case 'step':NS.step=v;NS.quiz=null;nStepsBar();nTools();tino(NSAY[v],'');say(NSAY[v]);break;
@@ -2004,10 +2016,68 @@ function nAct0(a,v,b){const p=P.nails;if(NS.busy&&a!=='pedoir'&&a!=='qoir')retur
 function nailView(){nInit();S.view='play';const head2=`<div class="top"><button class="btn" data-a="games">Juegos</button><span class="ntt">¡Diseña tus uñas! 💅</span><span class="ns" style="position:static;transform:none">${stars(NL)}</span></div>`;
  if(NS.view==='album'){const A=P.nails.album;$('card').innerHTML=`<div id="nsalon" data-v="album">${head2}<p class="q" style="margin:6px 0">Mi álbum (${A.length} de 12)</p>${A.length?`<div class="nalb">${A.map((st,i)=>`<div class="it2">${nHand(st,'a'+i,{scene:1})}<div class="row" style="gap:4px;justify-content:center"><button class="btn main" data-na="use" data-nv="${i}" style="min-height:44px;padding:4px 10px">Usar</button><button class="btn" data-na="del" data-nv="${i}" style="min-height:44px;padding:4px 10px">Borrar</button></div></div>`).join('')}</div>`:'<p>Todavía no tienes fotos. Toca «📸 Guardar» cuando termines unas uñas.</p>'}<div class="row" style="margin-top:12px"><button class="btn main" data-na="salon">Volver al salón</button></div></div>`;tino('Tus diseños más bonitos.','');return}
  $('card').innerHTML=`<div id="nsalon" data-v="salon">${head2}<div id="nped"></div><div class="nst"><div id="nhand"></div><div class="nfx" id="nfx"></div></div><div class="nact"><button class="btn" data-na="undo">↩️ Deshacer</button><button class="btn" data-na="clear">🧽 Borrar uña</button><button class="btn" data-na="save">📸 Foto</button><button class="btn" data-na="album">🖼️ Álbum</button><button class="btn" data-na="ped">💁 Pedido</button></div><div id="nsteps"></div><div id="ntool" class="ntool"></div><div class="nbigb"><button class="nlisto" data-na="listo"><span class="bi">✔</span> Listo</button><button class="nreini" data-na="reset"><span class="bi">↻</span> Reiniciar</button></div></div>`;
- NS.busy=false;NS.rst=0;nDraw();nStepsBar();nTools();nPedR();
+ NS.busy=false;NS.rst=0;NS.tool=null;nDraw();nStepsBar();nTools();nPedR();
  if(!NS.greet){NS.greet=1;const t='¡Bienvenida al salón de uñas! Primero, a lavar las manos.';tino(t,'');say(t)}}
 document.addEventListener('click',e=>{const root=$('nsalon');if(!root||!root.contains(e.target))return;const b=e.target.closest('[data-na]');if(b)return nAct(b.dataset.na,b.dataset.nv,b);
- if(root.dataset.v!=='salon')return;const nl=e.target.closest('[data-nail]'),fg=e.target.closest('[data-fing]');if(nl)return nTap(+nl.dataset.nail,e,true,nl);if(fg)return nTap(+fg.dataset.fing,e,false,fg)});
+ if(root.dataset.v!=='salon')return;if(NS.tool&&e.target.closest('.nst'))return;const nl=e.target.closest('[data-nail]'),fg=e.target.closest('[data-fing]');if(nl)return nTap(+nl.dataset.nail,e,true,nl);if(fg)return nTap(+fg.dataset.fing,e,false,fg)});
+
+// --- Modo táctil: la niña hace cada paso con el dedo ---
+const NTA=new Set(['wash','shape','cuti','base','top','col','sty','deco']);
+function nArm(a,v){const p=P.nails;if(NS.tool)nToolEnd(0);NS.quiz=null;let t={a,v,acc:[0,0,0,0,0],done:[0,0,0,0,0],tot:0,k:'nail',need:70,ic:'🖌️',col:'#ff4f9a',op:.9};
+ if(a==='wash'){Object.assign(t,{k:'hand',need:1300,ic:'🧼',txt:'Talla la mano con tu dedo para lavarla.'})}
+ else if(a==='shape'){const cut=v==='corta';nSnap();p.shape=v;p.filed=0;save();Object.assign(t,{k:'tip',need:cut?1:80,ic:cut?'✂️':'💅',txt:cut?'Toca la punta de cada uña para cortarla.':'Talla la punta de cada uña para limarla.'})}
+ else if(a==='cuti'){nSnap();p.cuti=0;save();Object.assign(t,{k:'base',need:45,ic:'🪄',txt:'Talla abajito de cada uña para empujar la cutícula.'})}
+ else{nSnap();if(a==='col'){NS.col=v;t.col=v;t.txt='Pinta cada uña con tu dedo.'}
+  else if(a==='base'){t.col='#ffe6ec';t.ic='🧴';t.txt='Pon la base: pasa el dedo por cada uña.'}
+  else if(a==='top'){t.col='#ffffff';t.op=.6;t.ic='🌟';t.txt='Pasa el dedo por cada uña para darle brillo.'}
+  else if(a==='sty'){const S2=NSTY[+v];if(!S2)return;t.col=S2[1].c||'#ff4f9a';t.txt='Pasa el dedo por cada uña para ponerle el estilo.'}
+  else if(a==='deco'){NS.deco=v;t.col=NS.dc;t.op=.6;t.ic='🌟';t.txt='Pasa el dedo por cada uña para dibujarle.'}}
+ NS.tool=t;nTools();nTouchUI(1);nDraw();tino(t.txt,'');say(t.txt)}
+function nTouchUI(on){const st=document.querySelector('#nsalon .nst');if(!st)return;st.classList.toggle('ntouch',!!on);['ntip','ntprog'].forEach(id=>{const o=$(id);if(o)o.remove()});const c=document.querySelector('#nfx .ncur');if(c)c.remove();
+ if(!on)return;const t=NS.tool;st.insertAdjacentHTML('afterend',`<div class="ntip" id="ntip"><span class="nti">${t.ic}</span><span class="ntt2">${t.txt}</span><button class="btn" data-na="tauto">🪄 Automático</button><button class="btn" data-na="tx" aria-label="Terminar">✕</button></div>`);
+ const fx=$('nfx');if(fx){fx.insertAdjacentHTML('beforeend',`<div class="nprog ntp2" id="ntprog"><i></i></div><span class="ncur">${t.ic}</span>`)}}
+function nToolProg(){const t=NS.tool,b=document.querySelector('#ntprog i');if(!t||!b)return;const f=t.k==='hand'?t.tot/t.need:t.acc.reduce((s,x,i)=>s+(t.done[i]?1:Math.min(1,x/t.need)),0)/5;b.style.width=Math.min(100,f*100)+'%'}
+function nToolPaint(){const t=NS.tool;if(!t)return;nToolProg();
+ if(t.k==='hand'){const d=$('nmdirt');if(d)d.setAttribute('opacity',(.3*Math.max(0,1-t.tot/t.need)).toFixed(3));return}
+ if(t.k!=='nail')return;t.acc.forEach((x,i)=>{if(t.done[i]||x<=0)return;const g=document.querySelector(`#nhand [data-nail="${i}"]`);if(!g)return;const G=nGeo(i,P.nails.shape),f=Math.min(1,x/t.need),h=(G.B-G.top+8)*f;
+  g.insertAdjacentHTML('beforeend',`<rect class="ntpaint" x="${(-G.hw-3).toFixed(1)}" y="${(G.B+2-h).toFixed(1)}" width="${(2*G.hw+6).toFixed(1)}" height="${h.toFixed(1)}" fill="${t.col}" opacity="${t.op}" clip-path="url(#nm${i}k)"/>`)})}
+function nToolApply(i){const t=NS.tool,p=P.nails,n=p.nails[i],v=t.v;
+ if(t.a==='col'){n.c=v;n.f=NS.fin;n.c2=NS.fin==='degradado'?NS.c2:null;n.dry=0}
+ else if(t.a==='base')n.base=1;
+ else if(t.a==='top'){n.top=1;n.dry=0}
+ else if(t.a==='sty'){const o=JSON.parse(JSON.stringify(NSTY[+v][1]));p.nails[i]=Object.assign(nNail(),{base:n.base},o)}
+ else if(t.a==='deco'){n.d=v;n.dc=NS.dc}}
+function nToolHit(x,y,d,tap){const t=NS.tool;if(!t)return;
+ if(t.k==='hand'){if(tap)d=25;t.tot+=d;if(Math.random()<d/45)nBubbleAt(x,y);nToolPaint();if(t.tot>=t.need)nToolEnd(1);return}
+ for(let i=0;i<5;i++){if(t.done[i])continue;const g=document.querySelector(`#nhand [data-nail="${i}"]`),svg=g&&g.ownerSVGElement;if(!g||!svg)continue;let L;try{const pt=svg.createSVGPoint();pt.x=x;pt.y=y;const m=g.getScreenCTM();if(!m)continue;L=pt.matrixTransform(m.inverse())}catch(e){continue}
+  const G=nGeo(i,P.nails.shape),ax=Math.abs(L.x);let ok=false;
+  if(t.k==='nail')ok=ax<=G.hw+6&&L.y>=G.top-8&&L.y<=G.B+6;
+  else if(t.k==='tip')ok=ax<=G.hw+9&&L.y>=G.top-16&&L.y<=G.top+(G.B-G.top)*.5;
+  else if(t.k==='base')ok=ax<=G.hw+9&&L.y>=G.B-8&&L.y<=G.B+18;
+  if(!ok)continue;
+  t.acc[i]+=tap?(t.need<=1?1:t.need*.34):d;
+  if(t.k==='tip'&&t.need>1&&Math.random()<.35)nDust(i);
+  if(t.acc[i]>=t.need){t.done[i]=1;nToolNail(i)}else nDraw();
+  return}}
+function nToolNail(i){const t=NS.tool;if(t.k==='nail'){nToolApply(i)}
+ if(t.k==='tip')nDust(i);save();nDraw();nStepsBar();nSpark([nPos(i)],t.k==='nail'?'✨':t.k==='tip'?'💫':'🌸');
+ const left=t.done.filter(x=>!x).length;if(!left)return nToolEnd(1);
+ tino(left===1?'¡Ya casi! Falta una uña.':`¡Muy bien! Faltan ${left} uñas.`,'ok');if(left%2===0)say(sh(['¡Muy bien!','¡Así!','¡Otra!','¡Bonita!'])[0])}
+function nBubbleAt(x,y){const fx=$('nfx');if(!fx)return;const r=fx.getBoundingClientRect(),b=document.createElement('span');b.className='nb';b.textContent='🫧';b.style.left=((x-r.left)/r.width*100-3)+'%';b.style.top=((y-r.top)/r.height*100-4)+'%';fx.appendChild(b);setTimeout(()=>b.remove(),1400)}
+function nToolEnd(ok){const t=NS.tool;if(!t)return;NS.tool=null;nTouchUI(0);const p=P.nails;
+ if(ok){
+  if(t.a==='wash'){p.washed=1;nSpark([[30,60],[50,45],[70,62],[45,75],[62,30]]);tino('¡Manos limpiecitas!','ok');say('¡Manos limpiecitas!')}
+  else if(t.a==='shape'){p.filed=1;const n=NSHAPES.find(x=>x[0]===t.v)[1];tino((t.v==='corta'?'¡Uñas cortitas!':'¡Uñas en forma '+n.toLowerCase()+'!'),'ok');say(t.v==='corta'?'Uñas cortitas':'Forma '+n)}
+  else if(t.a==='cuti'){p.cuti=1;tino('¡Cutículas listas!','ok');say('Cutículas listas')}
+  else{if(t.a==='top')nSpark([0,1,2,3,4].map(nPos));const tx=t.a==='base'?'¡Base lista! Ahora el color.':t.a==='top'?'¡Qué brillo!':t.a==='col'?'Color '+((NCOL.find(x=>x[0]===t.v)||[0,''])[1]).toLowerCase()+'. ¡Qué bonito!':t.a==='sty'?'Estilo '+NSTY[+t.v][0].toLowerCase()+'. ¡Precioso!':'¡Dibujo de '+((NDECO.find(x=>x[0]===t.v)||[0,''])[1]).toLowerCase()+'!';tino(tx,'ok');say(tx)}}
+ save();nDraw();nTools();nStepsBar()}
+let NPD=null;
+function nTIn(e){if(!NS.tool)return false;const st=document.querySelector('#nsalon .nst');if(!st)return false;const r=st.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}
+function nCur(e,on){const c=document.querySelector('#nfx .ncur'),fx=$('nfx');if(!c||!fx)return;const r=fx.getBoundingClientRect();c.style.left=((e.clientX-r.left)/r.width*100)+'%';c.style.top=((e.clientY-r.top)/r.height*100)+'%';c.style.opacity=on?'1':'0'}
+document.addEventListener('pointerdown',e=>{if(!nTIn(e))return;e.preventDefault();NPD={x:e.clientX,y:e.clientY};nCur(e,1);nToolHit(e.clientX,e.clientY,0,true)});
+document.addEventListener('pointermove',e=>{if(!NPD||!NS.tool)return;if(!nTIn(e)){nCur(e,0);return}e.preventDefault();const d=Math.hypot(e.clientX-NPD.x,e.clientY-NPD.y);NPD={x:e.clientX,y:e.clientY};nCur(e,1);if(d>.5)nToolHit(e.clientX,e.clientY,Math.min(d,60),false)},{passive:false});
+['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,e=>{if(!NPD)return;NPD=null;nCur(e,0)}));
+document.addEventListener('touchmove',e=>{if(NPD&&NS.tool)e.preventDefault()},{passive:false});
 
 //</COMUN salon-js>
 function nailQuiz(){const m=mqP();return{t:'Resuelve para desbloquear',big:m.q+' =',sy:m.sy,opts:m.opts,sp:m.sp,ok:'¡Sí! '+m.sp+', '+m.sy[0],bad:o=>'No es '+o+'. Piensa: '+m.q,badS:o=>'No es '+o+'. '+m.sp}}
